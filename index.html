@@ -350,38 +350,6 @@ h1 {
     filter: drop-shadow(0 5px 10px #f48cb8);
 }
 
-/* MUSIC PLAYER */
-
-.music-button {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 1000;
-    padding: 13px 20px;
-    border: 1px solid white;
-    border-radius: 30px;
-    background: linear-gradient(135deg,#ff75ad,#e84393);
-    color: white;
-    font-family: 'Poppins',sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(232,67,147,.3);
-    transition: .3s;
-}
-
-.music-button:hover {
-    transform: scale(1.05);
-}
-
-.music-button.playing {
-    animation: musicGlow 1.5s infinite alternate;
-}
-
-@keyframes musicGlow {
-    from { box-shadow: 0 5px 15px #e8439366; }
-    to { box-shadow: 0 5px 25px #e84393cc; }
-}
-
 /* FLOATING HEARTS */
 
 .floating-heart {
@@ -462,12 +430,6 @@ h1 {
     .letter-paper {
         padding: 30px 22px;
     }
-
-    .music-button {
-        bottom: 12px;
-        right: 12px;
-        padding: 11px 16px;
-    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -488,10 +450,10 @@ h1 {
         A LITTLE SURPRISE FOR YOU
     </div>
 
-    <h1>For You, My Love</h1>
+    <h1>For You, My Love, My Star✨</h1>
 
     <p class="subtitle">
-        Someone special deserves something special. 💗
+        Someone special deserves something special. ✨💗
     </p>
 
     <!-- ENVELOPE -->
@@ -512,7 +474,7 @@ h1 {
     </div>
 
     <p class="envelope-hint" id="hint">
-        💌 Click the envelope to open your letter 💌
+        💌✨ Click the envelope to open your letter ✨💌
     </p>
 
     <div class="big-heart" onclick="heartSurprise()">
@@ -522,11 +484,11 @@ h1 {
     <br>
 
     <button class="heart-button" onclick="heartSurprise()">
-        Click for a little love 💗
+        Click for a little love ✨💗
     </button>
 
     <div class="footer">
-        MADE WITH LOVE BY JAYVEE ARIZ ❤️
+        MADE WITH LOVE BY JAYVEE ARIZ ✨❤️
     </div>
 
 </main>
@@ -539,21 +501,33 @@ h1 {
 
         <div class="small-heart">💗</div>
 
-        <h2>Dear Judifer,</h2>
+        <h2>Dear Judifer✨</h2>
 
-        <div class="letter-content">You are my favorite person.
+        <div class="letter-content">You are my favorite person, my star. ✨❤️
 
-Every moment with you is special.
+Every moment with you is special, and every little thing about you makes me smile.
 
-I just want you to know how much you mean to me. You make ordinary moments feel beautiful, and having you in my life is something I truly appreciate.
+I just want you to know how much you mean to me. You make ordinary moments feel beautiful, and having you in my life is something I will always be grateful for.
 
-I hope this little letter makes you smile.
+You're my star, the one who makes my darkest days brighter and my happiest moments even more meaningful. Just like a star lights up the night sky, you bring light and happiness into my life in your own special way.
 
-I love you! ❤️</div>
+Today became even more special to me because you gave me an answer that made my heart so happy. I can't fully explain how much that moment means to me, but I hope you know how grateful I am that you gave me a chance.
+
+Thank you for making me feel this kind of happiness. I don't promise that everything will always be perfect, but I promise to do my best to make you feel loved, appreciated, respected, and valued.
+
+I want to create more beautiful memories with you, share laughter, overcome challenges together, and enjoy even the simplest moments by your side.
+
+And whenever you feel tired, sad, or uncertain, I hope you remember that you will always be my star, someone who is precious and special to me.
+
+I hope this little letter makes you smile, just as you made my heart smile today.
+
+Keep shining, my star. I'll always be grateful that our paths crossed.
+
+I love you, my star! ❤️✨ ❤️</div>
 
         <div class="signature">
             With love,<br>
-            Jayvee Ariz ❤️
+            Jayvee Ariz ✨❤️
         </div>
 
         <center>
@@ -568,50 +542,39 @@ I love you! ❤️</div>
 
 <!-- YOUR MUSIC FILE -->
 
-<audio id="loveMusic" loop preload="auto">
+<audio id="loveMusic" autoplay loop preload="auto">
     <source src="song.mp3" type="audio/mpeg">
 </audio>
-
-<!-- MUSIC CONTROL -->
-
-<button class="music-button" id="musicButton" onclick="toggleMusic()">
-    🎵 Play Music
-</button>
-
 <script>
 
-/* MUSIC PLAYER */
+/* BACKGROUND MUSIC
+   Browsers may block sound autoplay until the visitor interacts.
+   Music starts automatically when permitted and loops continuously.
+*/
 
 const loveMusic = document.getElementById("loveMusic");
-const musicButton = document.getElementById("musicButton");
+loveMusic.volume = 1;
 
-function updateMusicButton() {
-    if (loveMusic.paused) {
-        musicButton.innerHTML = "🎵 Play Music";
-        musicButton.classList.remove("playing");
-    } else {
-        musicButton.innerHTML = "⏸ Pause Music";
-        musicButton.classList.add("playing");
-    }
+function startLoveMusic() {
+    loveMusic.play().catch(() => {
+        // If autoplay is blocked, retry after the visitor's first interaction.
+    });
 }
 
-function toggleMusic() {
+// Try autoplay as soon as the page loads.
+startLoveMusic();
 
-    if (loveMusic.paused) {
-
-        loveMusic.play()
-            .then(updateMusicButton)
-            .catch(() => {
-                alert("Music could not play. Please check song.mp3.");
-            });
-
-    } else {
-
-        loveMusic.pause();
-        updateMusicButton();
-
-    }
+// Retry after the first tap, click, or key press anywhere on the page.
+function startMusicAfterInteraction() {
+    startLoveMusic();
+    document.removeEventListener("pointerdown", startMusicAfterInteraction);
+    document.removeEventListener("keydown", startMusicAfterInteraction);
+    document.removeEventListener("touchstart", startMusicAfterInteraction);
 }
+
+document.addEventListener("pointerdown", startMusicAfterInteraction);
+document.addEventListener("keydown", startMusicAfterInteraction);
+document.addEventListener("touchstart", startMusicAfterInteraction, { passive: true });
 
 /* ENVELOPE INTERACTION */
 
@@ -630,13 +593,6 @@ function openLetter() {
     envelope.classList.add("open");
 
     hint.textContent = "❤️ Your special letter is opening...";
-
-    // Automatically start the music
-    loveMusic.play()
-        .then(updateMusicButton)
-        .catch(() => {
-            musicButton.innerHTML = "🎵 Play Music";
-        });
 
     setTimeout(() => {
 
@@ -753,11 +709,6 @@ function createHeartExplosion() {
 /* AUTOMATIC FLOATING HEARTS */
 
 setInterval(createFloatingHeart, 450);
-
-/* UPDATE PLAYER WHEN MUSIC ENDS OR PAUSES */
-
-loveMusic.addEventListener("pause", updateMusicButton);
-loveMusic.addEventListener("play", updateMusicButton);
 
 </script>
 
